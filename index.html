@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нужен ли вам MBA · онлайн-событие</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#14352E;--pine-deep:#0E2A24;--paper:#F3F1EA;--paper-soft:#EAE7DC;
+    --ink:#1B211E;--muted:#5E6B63;--brass:#B07D2B;--brass-soft:#C99B4E;
+    --line:#D8D2C3;--line-on-pine:rgba(243,241,234,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+  h1,h2,h3{font-family:"Bitter",Georgia,serif;font-weight:800;line-height:1.08;letter-spacing:-.01em}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--pine);color:var(--paper);position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 78% -10%, rgba(176,125,43,.22), transparent 60%);pointer-events:none}
+  .hero .wrap{position:relative;padding:84px 28px 72px;display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:start}
+  .hero .eyebrow{color:var(--brass-soft)}
+  .hero h1{font-size:58px;margin:18px 0 22px;color:var(--paper)}
+  .hero p.lead{font-size:20px;color:rgba(243,241,234,.86);max-width:38ch}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin:30px 0 34px;font-size:14px;color:rgba(243,241,234,.7);letter-spacing:.02em}
+  .meta span{display:inline-flex;align-items:center}
+  .meta span+span:before{content:"·";margin-right:18px;color:var(--brass-soft)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--brass);color:#1b150a;font-family:"Golos Text",sans-serif;font-weight:600;font-size:17px;padding:15px 26px;border:none;border-radius:2px;cursor:pointer;text-decoration:none;transition:background .18s ease,transform .18s ease}
+  .btn:hover{background:var(--brass-soft);transform:translateY(-1px)}
+  .btn-ghost{color:var(--paper);text-decoration:none;font-weight:500;font-size:16px;border-bottom:1px solid var(--line-on-pine);padding-bottom:3px;transition:border-color .18s}
+  .btn-ghost:hover{border-color:var(--brass-soft)}
+
+  .card{background:var(--paper);color:var(--ink);border-radius:4px;padding:30px 30px 26px;box-shadow:0 24px 60px rgba(10,30,24,.28)}
+  .card h3{font-size:13px;font-family:"Golos Text",sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:18px}
+  .card dl{display:grid;grid-template-columns:auto 1fr;gap:0}
+  .card dt{font-size:13px;color:var(--muted);padding:11px 0;border-top:1px solid var(--line);letter-spacing:.04em;text-transform:uppercase}
+  .card dd{font-size:15px;text-align:right;padding:11px 0;border-top:1px solid var(--line);font-weight:500}
+  .card .price dd{font-family:"Bitter",serif;font-weight:800;font-size:20px;color:var(--pine)}
+
+  /* ---------- SECTIONS ---------- */
+  section.block{padding:72px 0;border-top:1px solid var(--line)}
+  .block .eyebrow{margin-bottom:14px}
+  .block h2{font-size:34px;color:var(--pine);margin-bottom:22px;max-width:18ch}
+  .lede{font-size:21px;line-height:1.55;max-width:60ch}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:36px;background:var(--line)}
+  .cell{background:var(--paper);padding:28px 26px}
+  .cell h3{font-size:19px;color:var(--pine);margin-bottom:10px;font-family:"Bitter",serif;font-weight:600}
+  .cell p{font-size:16px;color:var(--ink)}
+
+  /* ---------- STATS ---------- */
+  .stats{background:var(--pine);color:var(--paper)}
+  .stats .wrap{padding:60px 28px}
+  .stats .eyebrow{color:var(--brass-soft);margin-bottom:18px}
+  .stats .line{font-family:"Bitter",serif;font-weight:600;font-size:27px;line-height:1.25;color:var(--paper);max-width:24ch;margin-bottom:40px}
+  .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .stat b{font-family:"Bitter",serif;font-size:46px;font-weight:800;color:var(--paper);line-height:1;display:block}
+  .stat .em{color:var(--brass-soft)}
+  .stat span{display:block;font-size:15px;color:rgba(243,241,234,.76);margin-top:11px;max-width:28ch}
+  .stats .src{font-size:13px;color:rgba(243,241,234,.5);margin-top:30px;max-width:66ch}
+
+  /* program time bar */
+  .timebar{display:flex;gap:3px;margin:34px 0 18px;height:64px}
+  .seg{display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;color:var(--paper);border-radius:2px;overflow:hidden;width:0;transition:width .9s cubic-bezier(.22,.61,.36,1)}
+  .seg b{font-family:"Bitter",serif;font-size:15px;font-weight:600;line-height:1.1}
+  .seg small{font-size:12px;opacity:.82;letter-spacing:.02em}
+  .seg.s1{background:var(--pine)}.seg.s2{background:#3A5C4F}.seg.s3{background:var(--brass)}
+  .revealed .seg.s1{width:60%}.revealed .seg.s2{width:28%}.revealed .seg.s3{width:12%}
+  .note{font-size:16px;color:var(--muted);max-width:64ch;margin-top:8px}
+
+  /* host + photo */
+  .host{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start;margin-top:8px}
+  .portrait{border-radius:4px;overflow:hidden;box-shadow:0 18px 48px rgba(10,30,24,.18);aspect-ratio:4/5;background:var(--paper-soft)}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .host p{font-size:19px;max-width:54ch}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+  .fact{background:var(--paper-soft);padding:20px 18px}
+  .fact b{display:block;font-family:"Bitter",serif;font-size:26px;font-weight:800;color:var(--pine);line-height:1}
+  .fact span{display:block;font-size:13px;color:var(--muted);margin-top:7px;letter-spacing:.02em}
+
+  /* ---------- REGISTER ---------- */
+  .register{background:var(--pine);color:var(--paper);border:none}
+  .register .eyebrow{color:var(--brass-soft)}
+  .register h2{color:var(--paper)}
+  .register .lede{color:rgba(243,241,234,.84)}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;align-items:start}
+  .step{background:rgba(243,241,234,.05);border:1px solid var(--line-on-pine);border-radius:4px;padding:26px 24px}
+  .step .tag{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--brass-soft);margin-bottom:12px}
+  .step h3{font-family:"Bitter",serif;font-size:21px;color:var(--paper);margin-bottom:10px}
+  .step p{font-size:15px;color:rgba(243,241,234,.78);margin-bottom:18px;max-width:42ch}
+  .copy{display:block;width:100%;text-align:left;background:rgba(243,241,234,.06);border:1px solid var(--line-on-pine);border-radius:3px;padding:13px 15px;margin-bottom:10px;cursor:pointer;font-family:"Golos Text",sans-serif;transition:border-color .18s,background .18s}
+  .copy:hover{border-color:var(--brass-soft);background:rgba(243,241,234,.1)}
+  .copy:focus-visible{outline:2px solid var(--brass-soft);outline-offset:2px}
+  .copy .lbl{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:rgba(243,241,234,.6)}
+  .copy .val{display:block;font-size:15px;color:var(--paper);font-weight:500;margin-top:4px;word-break:break-all}
+  .copy .hint{display:block;font-size:12px;color:var(--brass-soft);margin-top:6px}
+  .paynote{font-size:13px;color:rgba(243,241,234,.6);margin-top:14px;max-width:46ch}
+  .closing{font-size:15px;color:rgba(243,241,234,.82);margin-top:26px;max-width:60ch}
+
+  /* faq + footer */
+  .faq{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:30px;background:var(--line)}
+  .qa{background:var(--paper);padding:22px}
+  .qa dt{font-size:14px;color:var(--brass);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+  .qa dd{font-size:16px}
+  footer{background:var(--pine-deep);color:rgba(243,241,234,.7);padding:34px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.revealed{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px;padding:60px 28px 56px}
+    .hero h1{font-size:40px}
+    .host,.cols3,.faq,.statrow,.steps{grid-template-columns:1fr}
+    .cols3,.faq{gap:1px}
+    .statrow,.steps{gap:24px}
+    .portrait{max-width:340px}
+    .block h2{font-size:28px}
+    .stats .line{font-size:23px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+    .seg{width:auto!important}
+    .revealed .seg.s1{width:60%}.revealed .seg.s2{width:28%}.revealed .seg.s3{width:12%}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Онлайн-событие · 60 GEL / ≈20 EUR</div>
+      <h1>Нужен ли вам MBA: честный разбор за 90&nbsp;минут</h1>
+      <p class="lead">Для тех, кто думает про MBA и хочет понять, окупится ли он в вашем случае, особенно сейчас, когда AI меняет рынок и отдачу от программ.</p>
+      <div class="meta">
+        <!-- PLACEHOLDER: дата и время с часовым поясом -->
+        <span>Дата уточняется</span>
+        <span>90 минут</span>
+        <span>Zoom</span>
+        <span>Русский</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="#register">Зарегистрироваться · 60 GEL</a>
+        <a class="btn-ghost" href="#program">Смотреть программу</a>
+      </div>
+    </div>
+    <aside class="card">
+      <h3>Что входит</h3>
+      <dl>
+        <dt>Формат</dt><dd>Zoom с регистрацией</dd>
+        <dt>Длительность</dt><dd>90 минут</dd>
+        <dt>Язык</dt><dd>Русский</dd>
+        <dt>Разбор</dt><dd>Письменный анализ вашей ситуации</dd>
+        <div class="price" style="display:contents"><dt>Участие</dt><dd>60 GEL · ≈20 EUR</dd></div>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<!-- ================= ДЛЯ КОГО ================= -->
+<section class="block">
+  <div class="wrap reveal">
+    <div class="eyebrow">Для кого</div>
+    <h2>Кому это подойдёт</h2>
+    <p class="lede">Вы рассматриваете MBA, чтобы сменить направление или вырасти, и вам нужно сравнить совместную программу Grenoble-Tbilisi с европейскими и грузинскими вариантами и понять, стоит ли это ваших денег и времени.</p>
+  </div>
+</section>
+
+<!-- ================= ЧТО РАЗБИРАЕМ ================= -->
+<section class="block">
+  <div class="wrap reveal">
+    <div class="eyebrow">Что разбираем</div>
+    <h2>Три главных вопроса</h2>
+    <div class="cols3">
+      <div class="cell"><h3>Окупаемость сегодня</h3><p>Сколько на самом деле даёт MBA сейчас, когда AI меняет рынок труда, и что говорят свежие данные о зарплатах и трудоустройстве выпускников.</p></div>
+      <div class="cell"><h3>Выбор между программами</h3><p>Чем сильна совместная Grenoble-Tbilisi и в каких случаях лучше смотреть на европейские или грузинские программы.</p></div>
+      <div class="cell"><h3>Ваш случай</h3><p>Разбор реальных вопросов, которые задают перед поступлением, под вашу конкретную цель.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= СТАТИСТИКА ================= -->
+<section class="stats">
+  <div class="wrap reveal">
+    <div class="eyebrow">Цена решения</div>
+    <p class="line">MBA это одно из самых дорогих решений в карьере, и просчитать его стоит до подачи.</p>
+    <div class="statrow">
+      <div class="stat"><b>$125&nbsp;000</b><span>медианная стартовая зарплата выпускника MBA в США в 2025 году</span></div>
+      <div class="stat"><b class="em">+$25&nbsp;000</b><span>больше, чем у опытных специалистов, нанятых прямо из индустрии</span></div>
+      <div class="stat"><b>1 из 4</b><span>выпускников после программы меняют сферу или карьеру</span></div>
+    </div>
+    <p class="src">Данные по США, GMAC, 2025. В вашем случае итог зависит от программы и цели, и это мы считаем на событии.</p>
+  </div>
+</section>
+
+<!-- ================= ПРОГРАММА ================= -->
+<section class="block" id="program">
+  <div class="wrap reveal">
+    <div class="eyebrow">Программа · 90 минут</div>
+    <h2>Как пройдёт событие</h2>
+    <div class="timebar">
+      <div class="seg s1"><b>Презентация</b><small>35&ndash;40 мин</small></div>
+      <div class="seg s2"><b>Вопросы</b><small>15&ndash;20 мин</small></div>
+      <div class="seg s3"><b>Закрытие</b><small>5&ndash;10 мин</small></div>
+    </div>
+    <p class="note">После оплаты вы заполняете короткую анкету и в течение 5&ndash;7 дней получаете письменный разбор вашей ситуации.</p>
+  </div>
+</section>
+
+<!-- ================= ВЕДУЩАЯ ================= -->
+<section class="block">
+  <div class="wrap reveal">
+    <div class="eyebrow">Ведущая</div>
+    <h2>Ксения Марковская</h2>
+    <div class="host">
+      <div class="portrait"><img src="ksenia.jpg" alt="Ксения Марковская"></div>
+      <div>
+        <p>Независимый консультант по гостеприимству и wellness из Тбилиси, работает с компаниями и руководителями на международном уровне. За двадцать лет своего бизнеса и с четырьмя детьми она сама вернулась за MBA в Grenoble École de Management, поэтому разбирает это решение из собственного опыта.</p>
+        <div class="facts">
+          <div class="fact"><b>20 лет</b><span>собственного бизнеса</span></div>
+          <div class="fact"><b>4</b><span>детей</span></div>
+          <div class="fact"><b>2000&ndash;2005</b><span>магистратура</span></div>
+          <div class="fact"><b>2024&ndash;2026</b><span>MBA Grenoble</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= РЕГИСТРАЦИЯ + ОПЛАТА ================= -->
+<section class="block register" id="register">
+  <div class="wrap reveal">
+    <div class="eyebrow">Регистрация</div>
+    <h2>Как зарегистрироваться</h2>
+    <p class="lede">Два шага: заполните короткую анкету и оплатите 60&nbsp;GEL. После этого я пришлю ссылку на Zoom, а в течение 5&ndash;7 дней персональный разбор вашей ситуации.</p>
+
+    <div class="steps">
+      <!-- ШАГ 1 -->
+      <div class="step">
+        <div class="tag">Шаг 1 · Анкета</div>
+        <h3>Заполните анкету</h3>
+        <p>Несколько вопросов, они нужны для вашего персонального разбора.</p>
+        <a class="btn" href="https://forms.gle/fLT2RnTHk4J7a6J76" target="_blank" rel="noopener">Заполнить анкету</a>
+      </div>
+
+      <!-- ШАГ 2 -->
+      <div class="step">
+        <div class="tag">Шаг 2 · Оплата · 60 GEL / ≈20 EUR</div>
+        <h3>Оплатите участие</h3>
+        <p>Переведите 60 GEL на один из счетов или оплатите через PayPal. Нажмите, чтобы скопировать.</p>
+
+        <button class="copy" data-copy="GE40BG0000000131371264">
+          <span class="lbl">Bank of Georgia · IBAN</span>
+          <span class="val">GE40BG0000000131371264</span>
+          <span class="hint">Нажмите, чтобы скопировать</span>
+        </button>
+
+        <button class="copy" data-copy="GE10TB7338945063300014">
+          <span class="lbl">TBC Bank · IBAN</span>
+          <span class="val">GE10TB7338945063300014</span>
+          <span class="hint">Нажмите, чтобы скопировать</span>
+        </button>
+
+        <button class="copy" data-copy="kakuchelahostel@gmail.com">
+          <span class="lbl">PayPal · ≈20 EUR</span>
+          <span class="val">kakuchelahostel@gmail.com</span>
+          <span class="hint">Нажмите, чтобы скопировать</span>
+        </button>
+
+        <button class="copy" data-copy="UQCo_BwZbCou7aasFH4Fm6VCD_LFZ6KBodHWqXQXgyl0xGZV">
+          <span class="lbl">TON · кошелёк</span>
+          <span class="val">UQCo_BwZbCou7aasFH4Fm6VCD_LFZ6KBodHWqXQXgyl0xGZV</span>
+          <span class="hint">Нажмите, чтобы скопировать</span>
+        </button>
+
+        <!-- PLACEHOLDER: имя получателя для перевода -->
+        <p class="paynote">Получатель: укажите имя · В назначении платежа: MBA и ваше имя. В TON отправьте эквивалент 60 GEL.</p>
+      </div>
+    </div>
+
+    <!-- PLACEHOLDER: контактная почта для подтверждения оплаты -->
+    <p class="closing">После оплаты пришлите подтверждение на почту для связи, и я отправлю ссылку на Zoom.</p>
+  </div>
+</section>
+
+<!-- ================= ВОПРОСЫ ================= -->
+<section class="block">
+  <div class="wrap reveal">
+    <div class="eyebrow">Коротко</div>
+    <h2>Частые вопросы</h2>
+    <dl class="faq">
+      <div class="qa"><dt>Язык события</dt><dd>Русский.</dd></div>
+      <div class="qa"><dt>Будет ли запись</dt><dd>Записи не будет, событие проходит вживую в Zoom.</dd></div>
+      <div class="qa"><dt>Возврат</dt><dd>Возврат не предусмотрен.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Ксения Марковская · Тбилиси</span>
+    <!-- PLACEHOLDER: контактная почта -->
+    <span>почта для связи</span>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('revealed'); io.unobserve(e.target); }});
+  },{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // click to copy bank accounts / PayPal
+  document.querySelectorAll('.copy').forEach(btn=>{
+    const hint = btn.querySelector('.hint');
+    const original = hint.textContent;
+    btn.addEventListener('click', async ()=>{
+      const text = btn.getAttribute('data-copy');
+      try{
+        await navigator.clipboard.writeText(text);
+      }catch(e){
+        const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(_){}document.body.removeChild(ta);
+      }
+      hint.textContent='Скопировано ✓';
+      btn.style.borderColor='var(--brass-soft)';
+      setTimeout(()=>{hint.textContent=original;btn.style.borderColor='';},1800);
+    });
+  });
+</script>
+</body>
+</html>
